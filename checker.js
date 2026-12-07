@@ -90,6 +90,19 @@ function missionAdmin(destination, city) {
     note: m.adminFeeNote
   };
 }
+function missionSource(destination, city) {
+  const m = MISSIONS.find((x) => x.destination === destination && x.city === city);
+  if (!m || m.verification !== "published" || !m.sourceUrl) return null;
+  const labels = {
+    Ottawa: "Nigeria High Commission Ottawa \u2014 passport services",
+    London: "Nigeria High Commission, London \u2014 requirements for e-passport"
+  };
+  return {
+    label: labels[city] ?? `${city} mission \u2014 official requirements page`,
+    url: m.sourceUrl,
+    lastVerified: m.lastVerifiedAt
+  };
+}
 function calculateFees(input) {
   const lines = [];
   const booklet = NIS_BOOKLET_FEES[input.booklet];
@@ -145,13 +158,15 @@ function calculateFees(input) {
       });
     }
   }
+  const sources = [
+    { label: "NIS fee notice (28 Aug 2025)", url: NIS_PORTAL_URL, lastVerified: "2026-12-06" }
+  ];
+  const ms = missionSource(input.destination, input.city);
+  if (ms) sources.push(ms);
   return {
     lines,
     fxWarning: FX_WARNING,
-    sources: [
-      { label: "NIS fee notice (28 Aug 2025)", url: NIS_PORTAL_URL, lastVerified: "2026-12-06" },
-      { label: "Nigeria High Commission Ottawa \u2014 passport services", url: OTTAWA_HC_URL, lastVerified: "2026-12-06" }
-    ]
+    sources
   };
 }
 
