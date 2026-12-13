@@ -1486,7 +1486,7 @@ function initWizard(root) {
         </div>
       </div>
       <h4>Printable checklist</h4>
-      <ul class="notes">${r.checklist.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+      <ul class="notes">${r.checklist.map((item) => item === CHECKLIST_LABELS.nin_slip ? `<li>${esc(item)} — <a href="/update/">Get your NIN slip</a></li>` : `<li>${esc(item)}</li>`).join("")}</ul>
       <p><button type="button" class="btn ghost-btn" data-act="print">Print checklist</button></p>
       <h4>Sources</h4>
       <ul class="notes">
