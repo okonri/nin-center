@@ -11,7 +11,7 @@ var MISSIONS = [
     address: "Nigeria High Commission, 9 Northumberland Avenue, London",
     verification: "published",
     sourceUrl: "https://www.nigeriahc.org.uk/requirements-for-e-passport/",
-    lastVerifiedAt: "2026-12-07",
+    lastVerifiedAt: "2026-12-14",
     notes: "Single mission for the UK. Contactless available since Feb 2025 for eligible renewals."
   },
   {
@@ -21,11 +21,11 @@ var MISSIONS = [
     adminFeeCurrency: "USD",
     expectedAdminFee: 50,
     expectedAdminFeeCurrency: "USD",
-    adminFeeNote: "Guides report $50; amount conflicts across sources \u2014 verify with the mission before quoting.",
+    adminFeeNote: "Officially published on the Embassy's consular fee page: Admin Charge for Passport Application $50.00, paid online. Lost-passport penalty of $350 is published on the Embassy's passport page.",
     address: "Embassy of Nigeria, 3519 International Court NW, Washington, DC",
-    verification: "conflict",
-    sourceUrl: "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/reciprocity.html",
-    lastVerifiedAt: "2026-11-27",
+    verification: "published",
+    sourceUrl: "https://nigeriaembassyusa.org/consular-services-fee/",
+    lastVerifiedAt: "2026-12-14",
     notes: "All US booklets are printed in Washington DC. One of only three US missions for Nigerian passports."
   },
   {
@@ -35,10 +35,11 @@ var MISSIONS = [
     adminFeeCurrency: "USD",
     expectedAdminFee: 50,
     expectedAdminFeeCurrency: "USD",
-    adminFeeNote: "Guides report $50; one guide reports NY $30 \u2014 CONFLICT. Verify with the mission.",
+    adminFeeNote: "Officially published on the Consulate's passport page: administrative fee $50 (credit/debit card in person; USPS money order for contactless renewal). Lost-passport penalty of $350 is published on the same page.",
     address: "Consulate General of Nigeria, 828 Second Avenue, New York",
-    verification: "conflict",
-    lastVerifiedAt: "2026-11-27",
+    verification: "published",
+    sourceUrl: "https://nigeriaconsulatenewyork.org/apply-for-a-nigerian-passport/",
+    lastVerifiedAt: "2026-12-14",
     notes: "Covers 20 states. Reports of up to 12 weeks after enrolment \u2014 secondary."
   },
   {
@@ -48,10 +49,11 @@ var MISSIONS = [
     adminFeeCurrency: "USD",
     expectedAdminFee: 50,
     expectedAdminFeeCurrency: "USD",
-    adminFeeNote: "Guides report $50; lost-passport penalty reported as $370 in Atlanta vs $350 in DC \u2014 secondary, verify.",
+    adminFeeNote: "Guides report $50, but the Consulate's official passport/consular fees page lists no administrative fee \u2014 still unverified. Lost-passport additional fee of $370 is officially published on that page.",
     address: "Consulate General of Nigeria, 8060 Roswell Road, Atlanta",
     verification: "conflict",
-    lastVerifiedAt: "2026-11-27",
+    sourceUrl: "https://www.nigeriaconsulateatlanta.org/passport-consular-fees/",
+    lastVerifiedAt: "2026-12-14",
     notes: "One of only three US missions. No consulate in Houston, Los Angeles, Chicago, San Francisco or Miami \u2014 OIS offices there are visas only."
   },
   {
@@ -65,7 +67,7 @@ var MISSIONS = [
     address: "Nigeria High Commission, 295 Metcalfe Street, Ottawa, ON K2P 1R9",
     verification: "published",
     sourceUrl: "https://nigeriahcottawa.ca/passport-services/",
-    lastVerifiedAt: "2026-12-06",
+    lastVerifiedAt: "2026-12-14",
     notes: "Renewal hours 9:30am\u20132:30pm Mon\u2013Fri. Average 4\u20136 weeks from biometric capture. In-person biometrics are captured at the Nigeria High Commission, Ottawa \u2014 295 Metcalfe Street, Ottawa, ON K2P 1R9."
   }
 ];
@@ -135,8 +137,7 @@ function calculateFees(input) {
         label: "Lost passport caution / replacement fee",
         amount: atlanta ? 370 : 350,
         currency: "USD",
-        conflict: true,
-        note: input.city === "Atlanta" ? "Reported figure for Atlanta ($370) \u2014 Washington DC is reported at $350, so the two conflict. Secondary, not official \u2014 verify with the mission." : input.city === "Washington DC" ? "Reported figure for Washington DC ($350) \u2014 Atlanta is reported at $370, so the two conflict. Secondary, not official \u2014 verify with the mission." : "Reported figure \u2014 $350 is reported for Washington DC and $370 for Atlanta, so the figures conflict. Secondary, not official \u2014 verify with the mission."
+        note: input.city === "Atlanta" ? "Atlanta Consulate official passport/consular fees page: additional fee for lost/stolen passport $370." : input.city === "Washington DC" ? "Washington DC Embassy official passport page: penalty fee of $350 for replacement of a lost passport." : "New York Consulate official passport page: lost or stolen e-passport penalty fee of $350."
       });
     }
   }
@@ -159,7 +160,7 @@ function calculateFees(input) {
     }
   }
   const sources = [
-    { label: "NIS fee notice (28 Aug 2025)", url: NIS_PORTAL_URL, lastVerified: "2026-12-06" }
+    { label: "NIS fee notice (28 Aug 2025)", url: NIS_PORTAL_URL, lastVerified: "2026-12-14" }
   ];
   const ms = missionSource(input.destination, input.city);
   if (ms) sources.push(ms);
