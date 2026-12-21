@@ -11,7 +11,7 @@ var MISSIONS = [
     address: "Nigeria High Commission, 9 Northumberland Avenue, London",
     verification: "published",
     sourceUrl: "https://www.nigeriahc.org.uk/requirements-for-e-passport/",
-    lastVerifiedAt: "2026-12-14",
+    lastVerifiedAt: "2026-12-21",
     notes: "Single mission for the UK. Contactless available since Feb 2025 for eligible renewals."
   },
   {
@@ -25,7 +25,7 @@ var MISSIONS = [
     address: "Embassy of Nigeria, 3519 International Court NW, Washington, DC",
     verification: "published",
     sourceUrl: "https://nigeriaembassyusa.org/consular-services-fee/",
-    lastVerifiedAt: "2026-12-14",
+    lastVerifiedAt: "2026-12-21",
     notes: "All US booklets are printed in Washington DC. One of only three US missions for Nigerian passports."
   },
   {
@@ -49,11 +49,11 @@ var MISSIONS = [
     adminFeeCurrency: "USD",
     expectedAdminFee: 50,
     expectedAdminFeeCurrency: "USD",
-    adminFeeNote: "Guides report $50, but the Consulate's official passport/consular fees page lists no administrative fee \u2014 still unverified. Lost-passport additional fee of $370 is officially published on that page.",
+    adminFeeNote: "Officially published on the Consulate's passport/consular fees page: the Notice of Consular Fee Charges Review (25 Apr 2025, effective 1 May 2025) lists Admin Charges for Passport Application $50.00. Lost-passport additional fee of $370 is officially published on that page.",
     address: "Consulate General of Nigeria, 8060 Roswell Road, Atlanta",
-    verification: "conflict",
+    verification: "published",
     sourceUrl: "https://www.nigeriaconsulateatlanta.org/passport-consular-fees/",
-    lastVerifiedAt: "2026-12-14",
+    lastVerifiedAt: "2026-12-21",
     notes: "One of only three US missions. No consulate in Houston, Los Angeles, Chicago, San Francisco or Miami \u2014 OIS offices there are visas only."
   },
   {
@@ -67,7 +67,7 @@ var MISSIONS = [
     address: "Nigeria High Commission, 295 Metcalfe Street, Ottawa, ON K2P 1R9",
     verification: "published",
     sourceUrl: "https://nigeriahcottawa.ca/passport-services/",
-    lastVerifiedAt: "2026-12-14",
+    lastVerifiedAt: "2026-12-21",
     notes: "Renewal hours 9:30am\u20132:30pm Mon\u2013Fri. Average 4\u20136 weeks from biometric capture. In-person biometrics are captured at the Nigeria High Commission, Ottawa \u2014 295 Metcalfe Street, Ottawa, ON K2P 1R9."
   }
 ];
@@ -160,7 +160,7 @@ function calculateFees(input) {
     }
   }
   const sources = [
-    { label: "NIS fee notice (28 Aug 2025)", url: NIS_PORTAL_URL, lastVerified: "2026-12-14" }
+    { label: "NIS fee notice (28 Aug 2025)", url: NIS_PORTAL_URL, lastVerified: "2026-12-21" }
   ];
   const ms = missionSource(input.destination, input.city);
   if (ms) sources.push(ms);
